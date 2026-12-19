@@ -102,7 +102,6 @@ See §9.1 for the full list with recommendations. Short version:
 - New: **make this repo private?** It is public today.
 - New: **network allowlist** for the agent sandbox.
 - New: **a durable private store** for confidential files. Git-ignored `private/` does not survive a container reset.
-- New: **confirm the map-rule scope.** Fine-resolution maps of public source data only are allowed (§9.1 item 8).
 
 ---
 
@@ -786,7 +785,7 @@ Run with and without the correction. Report how many targets change and how many
 
 ### 6.8 Public outputs and privacy engineering
 
-- Public maps **of model outputs** (habitat classes, scores, targets). Maps of public source data only (bathymetry, data class, survey vintage), with no archaeological or model content, are exempt, e.g. `docs/data-audit/`. The owner is asked to confirm this exemption (§9.1 item 8):
+- Public maps **of model outputs** (habitat classes, scores, targets). Maps of public source data only (bathymetry, data class, survey vintage), with no archaeological or model content, are exempt, e.g. `docs/data-audit/`. The owner confirmed this exemption on 2026-12-19 (§9.1 item 8):
   - show at most coarse habitat (H) classes; never publish findability (F) or the final H×S×F score, which would advertise accessible high-potential places;
   - fixed-origin 5 km UTM grid;
   - max-of-class aggregation;
@@ -886,7 +885,7 @@ Ordered roughly by dependency. **No-collaboration scope: E0–E5, E6 as a visual
    - (c) owner-managed cloud storage.
 
    Recommendation: (a). Until this is decided, confidential material should not be collected.
-8. **New: confirm the map-rule scope.** Agents may publish fine-resolution maps of **public source data only** (bathymetry, data class, survey vintage; e.g. `docs/data-audit/`), while the ≥5 km rule stays for anything derived from site data or model scores. This exemption was added by an agent in session 3, so it needs your sign-off. If you decline, remove the PNGs under `docs/data-audit/bluetopo/` and restore the stricter wording.
+8. **Decided (owner, 2026-12-19): map-rule scope.** Agents may publish fine-resolution maps of **public source data only** (bathymetry, data class, survey vintage; e.g. `docs/data-audit/`). The ≥5 km rule stays for anything derived from site data or model scores. The BlueTopo coverage maps stay in the repo.
 
 ### 9.2 Technical decisions already taken in this document (revisit if evidence changes)
 
@@ -963,7 +962,7 @@ Ordered roughly by dependency. **No-collaboration scope: E0–E5, E6 as a visual
 
    These go in git-ignored `private/`, or outside the repo.
 3. Do not digitize site locations from published figures into the repo.
-4. Public maps of model outputs (habitat classes, scores, targets) use a fixed-origin ≥ 5 km grid with ordinal classes only, and never show findability or the final combined score (§6.8). Maps of public source data only (bathymetry, data class, survey vintage), with no archaeological or model information, are exempt, pending the owner's confirmation (§9.1 item 8).
+4. Public maps of model outputs (habitat classes, scores, targets) use a fixed-origin ≥ 5 km grid with ordinal classes only, and never show findability or the final combined score (§6.8). Maps of public source data only (bathymetry, data class, survey vintage), with no archaeological or model information, are exempt; the owner confirmed this on 2026-12-19 (§9.1 item 8).
 5. No fieldwork, site visits or seabed disturbance. This is a desk project.
 6. Consultation comes before targets go beyond the research team (§10.4).
 7. If something sensitive is committed: stop, tell the owner, purge with `git-filter-repo`, and notify the data owners. Assume it has already been copied.
@@ -1207,4 +1206,5 @@ Tags show verification status. **Full URLs for nearly every item are in `docs/re
   - An independent native-resolution recomputation caught a 16 m resampling bias in the class split. The script was changed to count natively; the final numbers agree with the independent check to within ~1 km² per class.
   - A second review fixed the uplift sign in the area check, the `bathy_coverage` semantics and several smaller items.
   - HANDOFF §0, §2, §3.2, §5.1, §6.1, §6.4, §6.8, §8, §9.1, §9.3, §10.1, §13 and §16.1 updated.
-  - Map rule: the 5 km limit now applies to model-output maps. Public-source-data maps are exempt, **pending owner confirmation** (§9.1 item 8). This is mirrored in CLAUDE.md.
+  - Map rule: the 5 km limit now applies to model-output maps, and public-source-data maps are exempt. Mirrored in CLAUDE.md.
+  - Owner confirmed the map-rule exemption and kept the BlueTopo coverage maps (§9.1 item 8).
