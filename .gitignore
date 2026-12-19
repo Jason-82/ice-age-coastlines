@@ -1,0 +1,64 @@
+# Confidential: site locations, survey polygons, fitted parameters, targets, local configs.
+# private/ is ignored anywhere; it is re-asserted at the end so no negation can re-include it.
+private/
+
+# Raw downloads, derived rasters and run outputs (record provenance in configs/data_manifest.yaml)
+/data/
+/outputs/
+.snakemake/
+
+# Geodata, tables, model artifacts and papers must never be committed by accident.
+# (Allowed only under public/ and tests/fixtures/, and sea-level CSVs under configs/sealevel/.)
+*.tif
+*.tiff
+*.gpkg
+*.gpkg-*
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.kml
+*.kmz
+*.geojson
+*.fgb
+*.gpx
+*.gml
+*.parquet
+*.geoparquet
+*.csv
+*.xlsx
+*.bag
+*.las
+*.laz
+*.sgy
+*.segy
+*.nc
+*.zarr/
+*.vrt
+*.aux.xml
+*.asc
+*.xyz
+*.qgs
+*.qgz
+*.pkl
+*.joblib
+*.npz
+*.zip
+*.pdf
+*.local.*
+.env
+.env.*
+
+!public/**
+!tests/fixtures/**
+!configs/sealevel/*.csv
+
+# Keep last: nothing above may re-include a private/ folder (e.g. public/private/).
+private/
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
