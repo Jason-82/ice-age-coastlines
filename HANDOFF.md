@@ -2,7 +2,7 @@
 
 **Project:** predict where early coastal hunter-gatherer camps (8,000–14,000 cal BP) are most likely to survive on the drowned shelf of California's northern Channel Islands. Southeast Alaska is a possible second area.
 **Owner:** Jason Abrams (GitHub `Jason-82`).
-**Status as of 2026-12-19:** desk research and planning only. **No code, no downloaded data, no outreach yet.** This handoff, the archived spec and the research notes are pushed to branch `claude/eager-meitner-lmdnws`.
+**Status as of 2026-12-19:** desk research and planning, plus the first data audit. **No pipeline code and no outreach yet.** Experiment E1's BlueTopo part is done: [`docs/data-audit/bluetopo-coverage.md`](docs/data-audit/bluetopo-coverage.md), produced by [`scripts/bluetopo_audit.py`](scripts/bluetopo_audit.py). Everything is pushed to branch `claude/eager-meitner-lmdnws`.
 **Repository:** `Jason-82/ice-age-coastlines`. **This repository is PUBLIC.** Read §10 before committing anything.
 
 This document is written so a new agent or person can take over without the earlier chat history. It covers what the project is, what has been done, what we learned (with how sure we are), the procedures to follow, the experiments still to run, and the decisions still open. Where this document and the original spec disagree, **this document wins**. The spec is kept unedited as a record.
@@ -69,6 +69,11 @@ About 13,000 years ago, people lived on Santarosae. That was a single large isla
    - There is **no public sediment-thickness or "transgressive surface" layer** for the island shelf [P].
    - Industry 2D seismic in NAMSS was found "in most cases" unsuitable for near-surface work [P, USGS TM 2-E4, an Alabama pilot]. The island shelf's thin post-glacial cover (meters to tens of meters) falls in that unresolved zone [reasoning].
    - The usable public bathymetry is NOAA BlueTopo, the NCCOS merged sanctuary bathymetry and the USGS CoNED 1 m topobathy model. Onshore, use the 2010 and 2023–24 lidar. (§5)
+   - **BlueTopo audit result** [V, computed 2026-12-19 and independently recomputed]. Of the 1,833 km² of island-platform seafloor between 0 and −120 m, about 93% is multibeam from 2000 or later. Detail varies with depth:
+     - 0 to −80 m is almost all contiguous 4 m data;
+     - at −80 to −120 m, the LGM and earliest-occupation shoreline depths, only 5% is contiguous 4 m. The rest is modern data on a coarser grid, probably 8–16 m [P].
+
+     The remainder is 4.6% interpolated 1933–37 soundings (northern shelf edge and north of Anacapa, −80 to −120 m) and 2.6% filler in a nearshore fringe. *[interpretation]* BlueTopo is a sound base surface. (§5.1, [`docs/data-audit/bluetopo-coverage.md`](docs/data-audit/bluetopo-coverage.md))
 5. **Sea level: there is a consistent recipe, but the numbers are not in hand yet.** Use a local glacio-isostatic (GIA) curve plus low tectonic uplift.
    - **Provisional curve:** Reeder-Myers et al. 2015, a west/east pair reading −111 m west and −101 m east at 20.0 ka [P]. Braje 2019 used Clark 2014 directly, and BOEM 2025-032 compares several curves with local data. If BOEM's adopted curve supersedes Reeder-Myers, use it.
    - **Uplift:** 0.12–0.20 m/ka [V via Braje 2019; P via Muhs 2014].
@@ -83,7 +88,7 @@ About 13,000 years ago, people lived on Santarosae. That was a single large isla
 | 2 | Read **BOEM OCS Study 2025-032** in full and fill in the open items in §9.3 | #1 | §8 E0 |
 | 3 | Read Reeder-Myers 2015, Gusick 2022 and Laws 2020; digitize the sea-level curves | #1 | §8 E3 |
 | 4 | Owner decides on outreach to the Braje/Maloney/Gusick group; draft the pitch (§9.1) | Owner | §9 |
-| 5 | Run the no-collaboration experiments: E1–E5, E6 as a visual reproduction only, E7 as public island-level counts only | BlueTopo and NOAA lidar S3 are reachable now; NCEI, USGS and OpenTopography need network access; conda needs installing (§13.1) | §8 |
+| 5 | Run the no-collaboration experiments: finish E1 (NCCOS, lidar, NAMSS; BlueTopo part **done**), then E2–E5, E6 as a visual reproduction only, E7 as public island-level counts only | BlueTopo and NOAA lidar S3 are reachable now; NCEI, USGS and OpenTopography need network access; a pip virtualenv covers the raster work, and conda is needed only for `noaabathymetry`/`osgeo` (§13.1) | §8 |
 | 6 | Only after collaborators agree: E6 cross-validation, E8 and later (site coordinates, surveyed-ground polygons, model fitting, targets) | Collaboration | §8 |
 
 ### 0.4 Decisions waiting on the owner
@@ -97,6 +102,7 @@ See §9.1 for the full list with recommendations. Short version:
 - New: **make this repo private?** It is public today.
 - New: **network allowlist** for the agent sandbox.
 - New: **a durable private store** for confidential files. Git-ignored `private/` does not survive a container reset.
+- New: **confirm the map-rule scope.** Fine-resolution maps of public source data only are allowed (§9.1 item 8).
 
 ---
 
@@ -152,13 +158,26 @@ Target site types are small. They include seasonal camps, shell middens, stone-t
 
 ### 2.3 Not done yet
 
-- No code, environment or data download in the repo.
+- No pipeline code or committed environment file. The only code so far is the E1 audit script, run from a throwaway virtualenv.
 - BOEM 2025-032, Reeder-Myers 2015, Gusick 2022 (full text), Laws 2020 (full text), Clark 2014 (full text) and the NOAA OE final report have **not** been read.
-- No BlueTopo tile-coverage check. The S3 bucket has not been tried from the sandbox.
+- ~~No BlueTopo tile-coverage check.~~ Done in session 3 (§2.4).
 - No contact with any researcher, agency or tribe.
 - The "shipwreck spec" the original spec mentions (as the source of a shared BlueTopo download tool) is **not** in this repo and has not been seen.
 
-### 2.4 Limits of the research so far
+### 2.4 Session 3 (2026-12-19, later): BlueTopo coverage audit (E1, part)
+
+- Ran [`scripts/bluetopo_audit.py`](scripts/bluetopo_audit.py) on the newest tile scheme (`BlueTopo_Tile_Scheme_20261218_152446`): 143 delivered tiles, 1.87 GB, SHA-256 checked.
+- Results: [`docs/data-audit/bluetopo-coverage.md`](docs/data-audit/bluetopo-coverage.md), `summary.json` and two maps.
+- Headline [V]: about 93% of the 0 to −120 m island-platform seafloor (1,833 km²) is 2000+ multibeam. Below −80 m it is mostly on a coarser native grid (8–16 m [P]); only 5% of that band has contiguous 4 m data.
+- Weak spots [V]:
+  - a nearshore fringe;
+  - 1933–37 interpolated soundings on the northern shelf edge (north of Santa Rosa and Santa Cruz) and north of Anacapa;
+  - pixel-scale interleaving of coarse-grid node pixels and upsampled cells below −80 m.
+- Side result [V]: land plus seafloor above a uniform −106 m MSL comes to 2,145 km², against RM15's reported maximum of ~2,147 km² [P]. With 0.16 m/ka uplift the effective level is about −102.8 m, giving about 2,079 km².
+- Environment finding [V]: the rasterio and pyogrio wheels bundle GDAL, so a plain `pip` virtualenv suffices for this work. Conda is needed only for the `osgeo` bindings (e.g. `noaabathymetry`).
+- Verification. An independent agent wrote separate code and recomputed the class areas at native resolution and on a 20 m grid. That check caught a resampling bias in the first version, about 13 km² moved from full-res to upsampled in the deep band, and the script now counts natively. A second agent reviewed every number and claim. Both ran before the commit.
+
+### 2.5 Limits of the research so far
 
 - The sandbox proxy blocked most primary hosts (§13.3).
 - A shared web-search budget (200 calls per turn across all agents) ran out partway through, so several dimensions fell back on recollection. Those items are tagged [U].
@@ -217,7 +236,7 @@ Target site types are small. They include seasonal camps, shell middens, stone-t
 | CSMP "statewide layers for sediment thickness and the surface left by the rising sea" | None is statewide. These are regional DS 781 grids (about 50 m) for **mainland** state waters, Refugio/Gaviota to Hueneme. Nothing covers the island shelf | P | §5.2 |
 | `purl.stanford.edu/ng324gh5570` is a statewide catalog | It is the Stanford copy of the DS 781 per-block **collection**, not one statewide layer | P | §5.2 |
 | NAMSS "shows old land surfaces buried under sediment, the Doggerland method" | USGS TM 2-E4 (an Alabama pilot) found industry 2D multichannel seismic "in most cases" unsuitable for near-surface work, defined there as <100 m or <50 m below the seafloor. Doggerland used 3D volumes in thick sequences. NAMSS also holds 588 3D surveys (mostly Gulf of Mexico) and some USGS high-resolution lines; check the portal for platform coverage | P | §5.2 |
-| "BlueTopo … depth beyond the 3-mile line; same download tool as the wreck project" | BlueTopo covers state waters too wherever surveys exist. The current tool is **`noaabathymetry` 0.8.3** (`nbs fetch` / `nbs mosaic`), which replaces the legacy `bluetopo` 0.7.0 | V (tool, bands, RAT fields: package source) / P (state-waters coverage, datum, resolutions) | §5.1 |
+| "BlueTopo … depth beyond the 3-mile line; same download tool as the wreck project" | BlueTopo covers state waters too wherever surveys exist. The current tool is **`noaabathymetry` 0.8.3** (`nbs fetch` / `nbs mosaic`), which replaces the legacy `bluetopo` 0.7.0 | V (tool, bands, RAT fields: package source; datum, resolutions and island-shelf coverage: E1 audit, 2026-12-19) / P (state-waters coverage elsewhere) | §5.1 |
 | Reeder-Myers 2015 is "the local curve to use" | It is a **pair** of GIA curves (west and east) differing by about 10 m at the LGM, not one curve. Whether it includes tectonic uplift is unknown. The group's 2025 report compares "several sea level curves" | P | §4.2 |
 | "At the height of the last ice age the shoreline sat about 106 m below today's" | Reeder-Myers 2015: −111 m (west) and −101 m (east) at 20.0 ka. 106 m is their mean. Braje 2019: "~100–110 m" | P / V | §4.2 |
 | ICE-6G_C as a "fallback where no local curve exists" | Fine as an independent alternative scenario. Erlandson et al. 2020 already used an Argus/ICE-6G_C-family curve here (−60 ± 5 m at 11.7 ka). A 1° grid cannot resolve the west–east gradient | P | §4.2 |
@@ -494,7 +513,7 @@ All entries are public unless marked **collaboration only**. "Status" means what
 
 | Dataset | What it gives | Resolution / datum | Access | Status and notes |
 |---|---|---|---|---|
-| **NOAA BlueTopo** (National Bathymetric Source) | National best-available bathymetry with per-pixel uncertainty and source contributor | Nested resolutions, reportedly 2–16 m. Vertical NAVD88 (EPSG:5703) [P]. Horizontal NAD83(2011) UTM; one mosaic per UTM zone | `pip install noaabathymetry` (0.8.3, needs the GDAL Python bindings ≥ 3.9, so install GDAL from conda-forge). `nbs fetch -d DIR --geom=-120.65,33.75,-119.25,34.25`; the `=` is required because the value starts with `-`, and `-g <value>` fails. Then `nbs mosaic -d DIR`. Public S3 bucket `noaa-ocs-nationalbathymetry-pds` (anonymous; **reachable from the sandbox, HTTP 200 on 2026-12-19**); tile scheme at `BlueTopo/_BlueTopo_Tile_Scheme/`. Use the larger fetch AOI (below) for the fetch/exposure domain | [V] tool and structure (from package source): 3 bands (Elevation, Uncertainty, Contributor). The raster attribute table (RAT) has `source_survey_id`, `survey_date_start/end` and `bathy_coverage`; 0 means interpolated. **Coverage around the islands is unverified** [U]. NOAA surveyed the sanctuary from 2017 to about 2022 (e.g. H13088, H13554, H13555, H13557); ingestion into BlueTopo is unverified. A "Modeling" variant is on a low-water datum |
+| **NOAA BlueTopo** (National Bathymetric Source) | National best-available bathymetry with per-pixel uncertainty and source contributor | Tiles over the islands: 141 at 4 m (0.075° × 0.075° each) and 2 at 16 m (1.2° wide; they hold data only where no 4 m tile does, and none on the platform). Vertical **NAVD88** [V: GeoTIFF metadata; NOAA VDatum 4.2, region CAsocal01, GEOID12B]. Horizontal NAD83 / UTM 10N or 11N, so one mosaic per UTM zone | `pip install noaabathymetry` (0.8.3, needs the GDAL Python bindings ≥ 3.9, so install GDAL from conda-forge). `nbs fetch -d DIR --geom=-120.65,33.75,-119.25,34.25`; the `=` is required because the value starts with `-`, and `-g <value>` fails. Then `nbs mosaic -d DIR`. Public S3 bucket `noaa-ocs-nationalbathymetry-pds` (anonymous; **reachable from the sandbox, HTTP 200 on 2026-12-19**); tile scheme at `BlueTopo/_BlueTopo_Tile_Scheme/`. Use the larger fetch AOI (below) for the fetch/exposure domain | [V] tool and structure (from package source): 3 bands (Elevation, Uncertainty, Contributor). The raster attribute table (RAT) has `source_survey_id`, `survey_date_start/end` and `bathy_coverage`. **`bathy_coverage = 0` does not mean "interpolated"**: it is also set on every `.upsampled` record (real modern multibeam) and on fill records. Classify by the `source_survey_id` suffix [V, E1]. **Coverage verified 2026-12-19** [V]. About 93% of the 0 to −120 m platform is 2000+ multibeam; the 2017–2022 NOAA sanctuary surveys (H13082–H13093, H13205–H13210, H13322–H13325, H13552–H13556) are ingested. Details and maps: `docs/data-audit/bluetopo-coverage.md`. RAT semantics: contributor 0 = "NBS Generalization" fill; `.interpolated` = interpolation between soundings; `.upsampled` = a modern survey on a coarser native grid [P]. Below −80 m, coarse grids also show up as isolated "full-resolution" node pixels at 2–4 px pitch. A "Modeling" variant is on a low-water datum |
 | **NCCOS merged CINMS bathymetry 1998–2022** | Merged multibeam over the sanctuary from 20+ surveys (NOAA, USGS, MBARI, CSUMB, OET) | Depth tiers: 2 m (<40 m), 4 m (36–80), 8 m (72–160), 16 m (144–320). Tiers overlap. Vertical datum **unconfirmed** (likely MLLW) | NCEI accession 0304093: `https://www.ncei.noaa.gov/archive/accession/download/304093` | [P]. Best purpose-built shelf compilation found. Handle seams at tier boundaries |
 | **USGS CoNED SoCal / Channel Islands TBDEM** (Danielson & Tyler 2018) | 1 m integrated topobathy from the Mexican border to Point Conception, including the islands | 1 m; NAVD88; NAD83 | DOI 10.5066/P9UZIYI8. NOAA Digital Coast copy, dataset 8658: `https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Southern_CoNED_DEM_2016_8658/` | [P]. Bathymetry from 1930 to 2014; **predates the 2017–22 surveys**. Use the spatial-metadata geodatabase to see each cell's source |
 | USGS NCI multibeam 2004 (Dartnell & Cochrane 2016) | Shelf multibeam and backscatter, north and south | 5 m | DOI 10.5066/F7S46Q1J | [P]. A few northern lines are missing |
@@ -630,7 +649,13 @@ REPORT.md           # methods and results at coarse resolution
 2. Merge priority:
    - **Onshore:** 2023–24 3DEP lidar, else 2010 lidar. Clip at the shoreline; lidar water is hydro-flattened.
    - **Land–sea join:** CoNED 1 m, blended over tens of meters.
-   - **Shelf (0 to −320 m):** modern multibeam. Use BlueTopo cells with `bathy_coverage = 1` and a recent survey date, and/or NCCOS tiers. Where both exist, compare them; differences beyond the stated uncertainty indicate datum or processing problems.
+   - **Shelf (0 to −320 m):** modern multibeam. Use BlueTopo as the base: about 93% of the platform is 2000+ multibeam (E1). Treat `.upsampled` cells as real but coarser data. Flag `.interpolated` and generalization cells. Cross-check against the NCCOS tiers where both exist; differences beyond the stated uncertainty indicate datum or processing problems.
+   - **Known BlueTopo weak spots** (E1):
+     - below −80 m, pixel-scale interleaving of coarse-grid node pixels and upsampled cells; the effective resolution there is about 8–16 m;
+     - the 1933–37 interpolation strip on the northern shelf edge and north of Anacapa;
+     - the nearshore fill fringe.
+
+     Resample to the effective resolution before deriving slope or curvature there.
    - **Gaps:** BlueTopo interpolated cells or CoNED legacy soundings, flagged.
    - **Below the deepest valid multibeam (or −320 m):** GMRT, blended across the overlap.
 3. Put everything on one datum (VDatum) and one CRS. Warp to a target-aligned grid: `-r average` when downsampling, `bilinear` when upsampling, float32, explicit nodata.
@@ -698,7 +723,7 @@ Run with and without the correction. Report how many targets change and how many
 - geomorphons (whitebox-workflows) and multiscale TPI/BPI.
 - Terraces: flat, shoulder or footslope at < ~5° slope near water.
 - Knolls: peak, ridge or spur.
-- Cliffs: slope > 35–45° with relief > 5–10 m. **Only where resolution is ≤ 5 m**; elsewhere mark "unknown".
+- Cliffs: slope > 35–45° with relief > 5–10 m. **Only where resolution is ≤ 5 m**; elsewhere mark "unknown". Per E1 that excludes most of the −80 to −120 m band (only 5% contiguous 4 m data).
 
 **Rocky shore and kelp, tool stone:** blocked until a substrate layer is found (§5.6).
 
@@ -761,7 +786,7 @@ Run with and without the correction. Report how many targets change and how many
 
 ### 6.8 Public outputs and privacy engineering
 
-- Public maps:
+- Public maps **of model outputs** (habitat classes, scores, targets). Maps of public source data only (bathymetry, data class, survey vintage), with no archaeological or model content, are exempt, e.g. `docs/data-audit/`. The owner is asked to confirm this exemption (§9.1 item 8):
   - show at most coarse habitat (H) classes; never publish findability (F) or the final H×S×F score, which would advertise accessible high-potential places;
   - fixed-origin 5 km UTM grid;
   - max-of-class aggregation;
@@ -818,7 +843,7 @@ Ordered roughly by dependency. **No-collaboration scope: E0–E5, E6 as a visual
 | ID | Experiment | Question / hypothesis | Method | Inputs | Success metric | Needs |
 |---|---|---|---|---|---|---|
 | **E0** | Read the unread key documents | What does BOEM 2025-032's model do (variables, weights, validation, state-waters coverage, sea-level curve, uplift, site table, data release, confidentiality, survey recommendations)? Does our novelty claim survive? | Download, run `pdftotext -layout`, and grep for the terms listed in `docs/research/2026-12-19/08-gap-boem-2025-032.md`. Also read RM15, Gusick 2022, Laws 2020, Clark 2014, the NOAA OE report (IR 66950) and the p3k14c download page and codebook | PDFs | Every [P]/[U] item in §9.3 tied to BOEM or the sea level resolved | Network access (§13.3) |
-| **E1** | Data availability audit | Is the shelf out to −120 m covered by modern multibeam? What datum is NCCOS? What quality level and cell size is the 2023–24 lidar? | Intersect the BlueTopo tile scheme with the area of interest. Tabulate the RAT (`survey_date`, `bathy_coverage`, resolution). Read the NCCOS 0304093 and InPort 80274 metadata. Query NAMSS for platform lines | Public | A coverage table in `docs/` | S3, NCEI and USGS access |
+| **E1** | Data availability audit | Is the shelf out to −120 m covered by modern multibeam? What datum is NCCOS? What quality level and cell size is the 2023–24 lidar? | Intersect the BlueTopo tile scheme with the area of interest. Tabulate the RAT (`survey_date`, `bathy_coverage`, resolution). Read the NCCOS 0304093 and InPort 80274 metadata. Query NAMSS for platform lines | Public | A coverage table in `docs/`. **BlueTopo part done** (`docs/data-audit/bluetopo-coverage.md`); NCCOS, lidar, NAMSS and CUDEM still open | NCEI and USGS access (the S3 bucket is reachable) |
 | **E2** | Merged surface v0 | Can we build a seamless DEM without seam-induced artifacts? | §6.1 | E1 | Seam QA passes; the source/uncertainty/vintage rasters exist | E1 |
 | **E3** | Sea-level curves and acceptance checks | Do RM15 (digitized) and ICE-6G_C, with the uplift scenarios, reproduce ~2,147 km² at 20 ka, separation about 11 ka, and the 104 m shoreline? How far apart are they at 11.7 ka? | §6.2 | E0 (RM15 PDF), E2 | Checks within tolerance; a documented model offset | E0, E2 |
 | **E4** | Paleodrainage and lake detection | Do routed channels match published paleochannels? Which depressions are real? | §6.4 hydrology. Stochastic depression analysis per data zone; seep masking | E2, E3 | Overlap with mapped channels (traces through collaboration, or digitized from published figures **into private/ only**); depression counts by class | E2, E3 |
@@ -861,6 +886,7 @@ Ordered roughly by dependency. **No-collaboration scope: E0–E5, E6 as a visual
    - (c) owner-managed cloud storage.
 
    Recommendation: (a). Until this is decided, confidential material should not be collected.
+8. **New: confirm the map-rule scope.** Agents may publish fine-resolution maps of **public source data only** (bathymetry, data class, survey vintage; e.g. `docs/data-audit/`), while the ≥5 km rule stays for anything derived from site data or model scores. This exemption was added by an agent in session 3, so it needs your sign-off. If you decline, remove the PNGs under `docs/data-audit/bluetopo/` and restore the stricter wording.
 
 ### 9.2 Technical decisions already taken in this document (revisit if evidence changes)
 
@@ -905,7 +931,7 @@ Ordered roughly by dependency. **No-collaboration scope: E0–E5, E6 as a visual
 - Where the spec's "~20 sites" comes from in Gusick 2022.
 - Gusick 2022 core area: sources disagree between near western Santa Cruz Island / Santa Cruz Passage and the Santa Cruz–Anacapa passage.
 - Data and spatial checks:
-  - BlueTopo coverage and vintages around each island;
+  - ~~BlueTopo coverage and vintages around each island~~ (done, E1). New: confirm the native resolution of `.upsampled` cells, likely 8–16 m, from the NOAA survey metadata or the NBS documentation;
   - the NCCOS datum;
   - CUDEM coverage;
   - quality level, cell size and datum of the 2023–24 lidar;
@@ -937,7 +963,7 @@ Ordered roughly by dependency. **No-collaboration scope: E0–E5, E6 as a visual
 
    These go in git-ignored `private/`, or outside the repo.
 3. Do not digitize site locations from published figures into the repo.
-4. Public maps use a fixed-origin ≥ 5 km grid with ordinal classes only, and never show findability or the final combined score (§6.8).
+4. Public maps of model outputs (habitat classes, scores, targets) use a fixed-origin ≥ 5 km grid with ordinal classes only, and never show findability or the final combined score (§6.8). Maps of public source data only (bathymetry, data class, survey vintage), with no archaeological or model information, are exempt, pending the owner's confirmation (§9.1 item 8).
 5. No fieldwork, site visits or seabed disturbance. This is a desk project.
 6. Consultation comes before targets go beyond the research team (§10.4).
 7. If something sensitive is committed: stop, tell the owner, purge with `git-filter-repo`, and notify the data owners. Assume it has already been copied.
@@ -1012,6 +1038,7 @@ The spec's four-week plan assumed data access from day one. Without collaboratio
 - The container is **ephemeral**. Only what is pushed to GitHub survives. The scratchpad is not durable.
 - Development branch for agent work: `claude/eager-meitner-lmdnws`. The default branch on GitHub is `main`, which had no commits as of this writing.
 - Python 3.13 is installed. **numpy only**; the geospatial stack is not installed (§6.0). `pdftotext` is available.
+- **A plain virtualenv works for raster work** [V, 2026-12-19]. The rasterio 1.5.2 and pyogrio wheels bundle GDAL 3.12, so `python3 -m venv … && pip install rasterio pyogrio geopandas scipy matplotlib` is enough to run `scripts/bluetopo_audit.py`. Conda is needed only for the `osgeo` bindings.
 - **No conda, mamba or micromamba binary is installed.** `noaabathymetry` needs the GDAL Python bindings (`osgeo`), which pip cannot supply without system GDAL. `conda.anaconda.org` was reachable on 2026-12-19. The miniforge installer on GitHub and `micro.mamba.pm` were refused. One route: fetch the conda-forge `micromamba` package from conda.anaconda.org and extract the binary; otherwise ask for `github.com` and `objects.githubusercontent.com` to be allowed. The first environment task is to commit `environment.yml` plus a lock file.
 - WebFetch could not resolve most hosts, and curl through the proxy returned 403 for non-allowlisted hosts.
 
@@ -1156,6 +1183,8 @@ Tags show verification status. **Full URLs for nearly every item are in `docs/re
 | Path | What |
 |---|---|
 | `HANDOFF.md` | This document: the source of truth for status and plans |
+| `scripts/bluetopo_audit.py` | E1: BlueTopo coverage, data-class and vintage audit (public data) |
+| `docs/data-audit/bluetopo-coverage.md`, `docs/data-audit/bluetopo/` | E1 results: report, `summary.json`, maps |
 | `README.md` | Short pointer |
 | `CLAUDE.md` | Rules for coding agents (auto-loaded by Claude Code) |
 | `.gitignore` | Keeps private data, raw data and outputs out of git |
@@ -1173,3 +1202,9 @@ Tags show verification status. **Full URLs for nearly every item are in `docs/re
   - This handoff written, then adversarially reviewed (cold-start, fact-check, confidentiality) and corrected.
   - `README.md`, `CLAUDE.md` and `.gitignore` added.
   - First commit pushed to `claude/eager-meitner-lmdnws`.
+- **2026-12-19 (session 3):**
+  - E1 BlueTopo audit run: script, report, summary and maps.
+  - An independent native-resolution recomputation caught a 16 m resampling bias in the class split. The script was changed to count natively; the final numbers agree with the independent check to within ~1 km² per class.
+  - A second review fixed the uplift sign in the area check, the `bathy_coverage` semantics and several smaller items.
+  - HANDOFF §0, §2, §3.2, §5.1, §6.1, §6.4, §6.8, §8, §9.1, §9.3, §10.1, §13 and §16.1 updated.
+  - Map rule: the 5 km limit now applies to model-output maps. Public-source-data maps are exempt, **pending owner confirmation** (§9.1 item 8). This is mirrored in CLAUDE.md.

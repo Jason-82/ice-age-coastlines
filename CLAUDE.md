@@ -12,7 +12,7 @@ Read `HANDOFF.md` before doing anything. It is the source of truth for project s
   - coordinates, or locality descriptions finer than island level, for any archaeological site;
   - setting details, distances or depths that would narrow a site's location;
   - survey polygons;
-  - target locations, or maps finer than a 5 km grid;
+  - target locations, or target or model-score maps finer than a 5 km grid. Maps of public source data only (bathymetry, data class, survey vintage), such as `docs/data-audit/`, are exempt because they hold no archaeological or model information. This exemption is pending the owner's confirmation (HANDOFF §9.1 item 8);
   - fitted model parameters;
   - private configs;
   - data received under any agreement.

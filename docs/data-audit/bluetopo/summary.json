@@ -1,0 +1,1189 @@
+{
+ "zone_summarized": "platform",
+ "platform_definition": "cells >= -120.0 m NAVD88 (plus land) connected to an island",
+ "platform_km2_incl_land_16m_grid": 2318.9601279999997,
+ "platform_land_km2_16m_grid": 483.811328,
+ "island_land_components_km2": [
+  240.2,
+  207.9,
+  34.2,
+  1.2
+ ],
+ "excluded_edge_land_components_km2": [
+  4.7
+ ],
+ "platform_touches_aoi_edge_km2": 0.0,
+ "zone_seafloor_0_to_platform_depth_km2_native": 1833.0709119999995,
+ "zone_elevation_above_0_km2_16m_grid": 0.0063999999999999994,
+ "platform_area_above_rsl_km2 (16 m grid; modern seafloor, no uplift, no sediment correction)": {
+  "-60 m MSL": 1195.8208,
+  "-80 m MSL": 1494.64448,
+  "-85 m MSL": 1623.9193599999999,
+  "-101 m MSL": 2033.857536,
+  "-102.8 m MSL": 2078.6186239999997,
+  "-106 m MSL": 2145.104896,
+  "-111 m MSL": 2213.6878079999997,
+  "-120 m MSL": 2311.926528
+ },
+ "tile_scheme": "BlueTopo_Tile_Scheme_20261218_152446.gpkg",
+ "aoi_lonlat": [
+  -120.65,
+  33.75,
+  -119.25,
+  34.25
+ ],
+ "mosaic_grid": {
+  "crs": "EPSG:6340",
+  "res_m": 16.0,
+  "shape": [
+   3700,
+   8185
+  ]
+ },
+ "tiles_intersecting": 144,
+ "tiles_delivered": 143,
+ "tiles_undelivered": [
+  "BH45Q5B9"
+ ],
+ "tile_resolutions": {
+  "4m": 141,
+  "16m": 2
+ },
+ "tile_utm_zones": {
+  "11": 78,
+  "10": 65
+ },
+ "delivered_date_range": [
+  "2026-08-13 09:16:11",
+  "2026-11-19 21:18:02"
+ ],
+ "download_bytes": 1865675054,
+ "rat_contributor_conflicts": 0,
+ "aoi_km2_16m_grid": 7180.874752,
+ "area_km2_by_band_and_class_native": {
+  "-80 to -120 m": {
+   "modern_node": 154.27963200000008,
+   "modern_full": 37.72907199999998,
+   "modern_upsampled": 547.4258559999996,
+   "interpolated": 68.17343999999999,
+   "generalization": 0.0504,
+   "legacy_full": 0.009376,
+   "chart": 7.999999999999999e-05
+  },
+  "-120 to -200 m": {
+   "modern_node": 0.14561599999999997,
+   "modern_full": 0.06319999999999998,
+   "modern_upsampled": 0.49427199999999977,
+   "interpolated": 0.15656,
+   "legacy_full": 4.8e-05
+  },
+  "-40 to -80 m": {
+   "modern_node": 3.928704000000001,
+   "interpolated": 0.28723199999999993,
+   "modern_upsampled": 30.953840000000003,
+   "modern_full": 527.645664,
+   "legacy_full": 4.8e-05
+  },
+  "0 to -40 m": {
+   "generalization": 48.10105599999999,
+   "modern_full": 397.9263199999999,
+   "modern_upsampled": 0.088528,
+   "interpolated": 16.393679999999996,
+   "legacy_full": 0.07438399999999998,
+   "chart": 0.0019519999999999993,
+   "modern_node": 0.001648
+  }
+ },
+ "area_km2_by_band_and_vintage_native": {
+  "-80 to -120 m": {
+   "2000–2016": 201.68227199999993,
+   "≥2017": 537.7543039999999,
+   "≤1939": 68.18088000000002,
+   "none (fill)": 0.0504
+  },
+  "-120 to -200 m": {
+   "2000–2016": 0.34096,
+   "≥2017": 0.36216,
+   "≤1939": 0.156576
+  },
+  "-40 to -80 m": {
+   "2000–2016": 39.308127999999975,
+   "≥2017": 523.2200960000002,
+   "≤1939": 0.28726399999999996
+  },
+  "0 to -40 m": {
+   "none (fill)": 48.10105599999999,
+   "≥2017": 395.27468799999997,
+   "≤1939": 16.468064000000002,
+   "1970–1999": 0.000592,
+   "2000–2016": 2.743168000000001
+  }
+ },
+ "uncertainty_m_p10_p50_p90_by_band_native": {
+  "-80 to -120 m": [
+   0.1599999964237213,
+   1.4199999570846558,
+   6.699999809265137
+  ],
+  "-120 to -200 m": [
+   0.6399999856948853,
+   1.7100000381469727,
+   8.039999961853027
+  ],
+  "-40 to -80 m": [
+   0.03999999910593033,
+   0.17000000178813934,
+   1.0199999809265137
+  ],
+  "0 to -40 m": [
+   0.05999999865889549,
+   0.1599999964237213,
+   2.4200000762939453
+  ]
+ },
+ "top_sources_0_to_platform_depth_km2_native": {
+  "W00341_4m_MLLW_Xof5.upsampled | Ocean Exploration Trust | 2016-07-20": 116.03731200000003,
+  "H13553_MB_VR_MLLW_1of1 | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2021-10-14": 81.79579199999998,
+  "H13552_MB_VR_MLLW_1of1 | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2021-10-07": 72.017536,
+  "H13085_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2018-10-21": 69.88961599999999,
+  "H13555_MB_VR_MLLW_2of2 | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2022-11-03": 66.84531199999998,
+  "H13554_MB_VR_MLLW_1of1.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2021-10-10": 64.368032,
+  "H13205_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2018-10-27": 64.32856000000001,
+  "H13324_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-23": 56.605824,
+  "H13093_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2017-11-06": 56.146112,
+  "H13088_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2017-11-06": 55.434847999999995,
+  "H13210_MB_VR_MLLW.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-22": 54.01104,
+  "H13086_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2018-10-26": 51.148047999999996,
+  "H13208_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-14": 49.562,
+  "NBS Generalization | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 1807-02-10": 48.151456,
+  "H13209_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-14": 47.267568,
+  "H13087_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2018-10-27": 46.451103999999994,
+  "H13082_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2017-11-05": 46.31632,
+  "H13553_MB_VR_MLLW_1of1.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2021-10-14": 46.15216,
+  "H13552_MB_VR_MLLW_1of1.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2021-10-07": 45.864768,
+  "H13210_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-22": 41.303776000000006,
+  "H13555_MB_VR_MLLW_2of2.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2022-11-03": 39.402288,
+  "H13084_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2017-11-05": 37.943552,
+  "H13083_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2017-11-04": 36.448256,
+  "W00341_MB_VR_MLLW_2of5 | Ocean Exploration Trust | 2016-07-20": 33.11055999999999,
+  "H13322_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-23": 32.071856,
+  "H13554_MB_VR_MLLW_1of1 | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2021-10-10": 30.620255999999998,
+  "H13209_MB_VR_MLLW.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-14": 29.090464,
+  "H13093_MB_VR_MLLW.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2017-11-06": 28.354672,
+  "H05860.interpolated | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 1935-01-01": 28.00216,
+  "W00343_4m_MLLW_Xof4.upsampled | DOC/NOAA/NMFS/SWFSC -- Southwest Fisheries Science Center | 2016-10-29": 26.806752000000003,
+  "H13322_MB_VR_MLLW.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-23": 26.268064,
+  "H13556_MB_VR_MLLW_1of1 | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2022-11-05": 21.131808000000003,
+  "H13325_MB_VR_MLLW_1of1 | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-23": 21.071871999999995,
+  "H13323_MB_VR_MLLW | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-21": 20.560943999999996,
+  "H13323_MB_VR_MLLW.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2019-10-21": 18.210783999999997,
+  "W00433_4m_MLLW_Xof5.upsampled | Ocean Exploration Trust | 2017-09-30": 16.923727999999997,
+  "H05861.interpolated | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 1935-01-01": 16.217599999999997,
+  "W00461_MB_3m_MLLW_1of1 | California State University Monterey Bay | 2003-06-25": 15.644735999999998,
+  "H13556_MB_VR_MLLW_1of1.upsampled | DOC/NOAA/NOS/OCS -- Office of Coast Survey | 2022-11-05": 15.486863999999999,
+  "W00432_4m_MLLW_Xof5.upsampled | Ocean Exploration Trust | 2017-07-25": 14.565984
+ },
+ "tiles": [
+  {
+   "tile": "BC24T26T",
+   "resolution": "16m",
+   "utm": "10",
+   "delivered": "2026-08-28 13:29:19",
+   "geotiff_sha256": "b3384564486ed23cea7cf6bfaefea9974153a9abdde6051362796b0ec43b497c"
+  },
+  {
+   "tile": "BC24V26T",
+   "resolution": "16m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:12:15",
+   "geotiff_sha256": "7404aa2d02333b0d15706077713c1611c8396a9425ac92327e63495f39b43951"
+  },
+  {
+   "tile": "BH45C5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:46:08",
+   "geotiff_sha256": "c6e7b39e483eede5b20d5e5faa60f1d807060f73105b9685143d7dc4c9277532"
+  },
+  {
+   "tile": "BH45C5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 09:16:11",
+   "geotiff_sha256": "af1953948511e43939bb9607692621b12c87eecc09f811557bc7ffdd2138dad2"
+  },
+  {
+   "tile": "BH45C5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 12:24:40",
+   "geotiff_sha256": "0b450daafcdfb46dbe49f11dc6fe21d81f67c0b2c0fee74d8d56bf50fe14107a"
+  },
+  {
+   "tile": "BH45C5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:19:35",
+   "geotiff_sha256": "1e735a0e8fd71d39109ae548425a08590fb49e760d49b544f6507a8d8dd5d434"
+  },
+  {
+   "tile": "BH45C5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 15:00:15",
+   "geotiff_sha256": "56f150b58176baba59e4454455bf14e290081e1abff65df69b016180320cea76"
+  },
+  {
+   "tile": "BH45C5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:28",
+   "geotiff_sha256": "357e44ea98a088675d98fc3080ad72f9bb7cd960b8be0407560023324f310146"
+  },
+  {
+   "tile": "BH45D5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 14:33:15",
+   "geotiff_sha256": "a13dabc17326af77e5cbddf6528811e0de0852ed590b2dc54a5b1e8abd91b7cf"
+  },
+  {
+   "tile": "BH45D5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 12:57:58",
+   "geotiff_sha256": "1be0811bcb078ec4e17de2fb3e545a3b01d1a7c3b1b13e1453885c27fd8998d9"
+  },
+  {
+   "tile": "BH45D5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 15:18:55",
+   "geotiff_sha256": "eaffcd39202fff25757e58c93f0dd7dfc2f219b3f1897ce377a7098b6b57d061"
+  },
+  {
+   "tile": "BH45D5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 18:07:34",
+   "geotiff_sha256": "c2036d7a17abdd182072f91ddce2f172e0c66c460f829e57279ad366fc9fda64"
+  },
+  {
+   "tile": "BH45D5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:21:22",
+   "geotiff_sha256": "7db44ad7874074a5c2479108b5e71515fa440576ee7848c262036167952eef2c"
+  },
+  {
+   "tile": "BH45D5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:19",
+   "geotiff_sha256": "7483accaf98ba19866af02d7152fb217b237af67990d3ee56b8fea35142cb33c"
+  },
+  {
+   "tile": "BH45F5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 12:37:34",
+   "geotiff_sha256": "fd41fff38ae7b5cd2ca1c4588e0ac55bb98900b2afbd93811ab39d6da0286289"
+  },
+  {
+   "tile": "BH45F5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:55:49",
+   "geotiff_sha256": "5a96622ba7c8f0b94aa327bd2dfa0ad845ae6340987c4428c11d127b6c008cd4"
+  },
+  {
+   "tile": "BH45F5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 09:40:35",
+   "geotiff_sha256": "e2ce2dfe6368de7b5154ec0717ed7731677675951f10f52005adea9606d65b65"
+  },
+  {
+   "tile": "BH45F5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 12:00:59",
+   "geotiff_sha256": "9560a5f80ef023b98e0df20c3a8368319bbe7922735caa16a78408e3dbdfb134"
+  },
+  {
+   "tile": "BH45F5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 15:33:58",
+   "geotiff_sha256": "db551259fe3edbc0d4b39f91bf4845c609569dad4dd2715a165e8d6a5d9f4872"
+  },
+  {
+   "tile": "BH45F5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:44:11",
+   "geotiff_sha256": "c95f446582ad5a11255d7538ca5cc225b29e0d092dff47ce2da453613db70504"
+  },
+  {
+   "tile": "BH45G5B6",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:13:56",
+   "geotiff_sha256": "9740ad28ea197cee508130ce7f36ecd1349cb7c44d4b56b5b7c508eb38a7a7c2"
+  },
+  {
+   "tile": "BH45G5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:44:38",
+   "geotiff_sha256": "8012d8afd9002309569dd7b0b77a1a0a7af78aae8ceb5f58d16e572dd8612abd"
+  },
+  {
+   "tile": "BH45G5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 11:41:26",
+   "geotiff_sha256": "c507b7baf4d8eb2370eafc791be7883eae7034e65d31b572a787af58910512ed"
+  },
+  {
+   "tile": "BH45G5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:35",
+   "geotiff_sha256": "02062bd2a79e2331893d1b020f390249f2a22a85491264b28de4e6eb96fdd32e"
+  },
+  {
+   "tile": "BH45G5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:24",
+   "geotiff_sha256": "a5daa6add5e645834dcdc209f9963fb990f92885322b4fd087462728c5a18eb9"
+  },
+  {
+   "tile": "BH45G5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:47:02",
+   "geotiff_sha256": "89152a9f1bacccbcd3a7e7ba0f5e1e88adcc2f89cb678665a4c806e0a48bc740"
+  },
+  {
+   "tile": "BH45G5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:04",
+   "geotiff_sha256": "be13169d691c876eaf6a14f5b1de0830025c6f1cabf82258fd1ac34d42cd15a6"
+  },
+  {
+   "tile": "BH45H5B6",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 10:15:09",
+   "geotiff_sha256": "493e49e11ef90e0a1f457741ca8eb66f6391360f70593613dc4f2aa586f495f6"
+  },
+  {
+   "tile": "BH45H5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 12:03:19",
+   "geotiff_sha256": "ff7720ab60434fbee1677a8ae2dbe8fbb45bf0895117b319bd34b0691435f630"
+  },
+  {
+   "tile": "BH45H5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 16:35:51",
+   "geotiff_sha256": "8d2afd7831b73e078032b548ce0995f212508234bccb7fdcac9db7a60ca714b5"
+  },
+  {
+   "tile": "BH45H5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:52",
+   "geotiff_sha256": "337726e1b88f8d4540b0fef961b2da4908a6cd59c7f632f1948e8ba4a87ca159"
+  },
+  {
+   "tile": "BH45H5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 18:03:27",
+   "geotiff_sha256": "58ffcda76b4db15756e24cea07e2fc3806ea90f86414942e10b61348f5aba40e"
+  },
+  {
+   "tile": "BH45H5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:35",
+   "geotiff_sha256": "a901a5c78acef5c52c08141364d43cc6743708df7e8bace51d46f33c5829fcb7"
+  },
+  {
+   "tile": "BH45H5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:44:51",
+   "geotiff_sha256": "40d0650c3cbfde457f6759d4b334a4c7fbb75140a9f3d9dd32108a75691fce64"
+  },
+  {
+   "tile": "BH45J5B5",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 14:53:01",
+   "geotiff_sha256": "000358de0fc8c0d19109e37b34c04f7a2c53a0432505167fca93f3610213c865"
+  },
+  {
+   "tile": "BH45J5B6",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 09:50:30",
+   "geotiff_sha256": "8cf29728356685ea5ca59a5d7d04d0742dc2f90b33ed8c4b1bd4cd08aa816ea8"
+  },
+  {
+   "tile": "BH45J5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 09:18:01",
+   "geotiff_sha256": "f4e4ab81bf30b618b3299816979dd1c3f38aa392110c7232ac86536bd5274e86"
+  },
+  {
+   "tile": "BH45J5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 13:58:57",
+   "geotiff_sha256": "866001994d6cefc6e802821bb7463621fcc51e1bf981b0da16e378d2b0510c49"
+  },
+  {
+   "tile": "BH45J5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:47:06",
+   "geotiff_sha256": "ff57ad65a3a0db8d5f7a4325b986d313dd362ea5e63014140353b6a71a7b2dae"
+  },
+  {
+   "tile": "BH45J5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 15:43:08",
+   "geotiff_sha256": "366e96c33415bd4c7f86be60a1675ac59d933c7b79619ead56aa21cb064bdcbf"
+  },
+  {
+   "tile": "BH45J5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:39",
+   "geotiff_sha256": "bebff19a84542edd5acbd98ccf05117f626df4edc0f9c4d367c52f84c79f3612"
+  },
+  {
+   "tile": "BH45J5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:44:14",
+   "geotiff_sha256": "6779c8add23580aa522c7c49dc209ed195b409afff419233c3587065f5cc732f"
+  },
+  {
+   "tile": "BH45K5B5",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:55",
+   "geotiff_sha256": "1774d8b93b6e471b8f0c13dc6ebb8c4e1263b9ade27bb9bb49cbdaff72b91c2f"
+  },
+  {
+   "tile": "BH45K5B6",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 13:49:57",
+   "geotiff_sha256": "1119d900af70964ca1d320341bddd62c7ffe5ca24beeab2cb129837927f09f94"
+  },
+  {
+   "tile": "BH45K5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 10:06:54",
+   "geotiff_sha256": "c6a2beb0239e6592fdf5ff56447652ed753d70803dd38692c7de4eebe1bbd322"
+  },
+  {
+   "tile": "BH45K5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:54",
+   "geotiff_sha256": "3336c7bf14bdc8bd11334b82eba343cbe499465730313368fb4080fb7e3e75ce"
+  },
+  {
+   "tile": "BH45K5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:15",
+   "geotiff_sha256": "0880104098a835e2bd5d4034cd4da38bfa752fef01b0fb9175318b411c2ff27b"
+  },
+  {
+   "tile": "BH45K5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:11",
+   "geotiff_sha256": "8e07164b6930ce2e8e97ba09fc1945fcb689dd140b483bd1a1ead0654b35ee86"
+  },
+  {
+   "tile": "BH45K5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:39",
+   "geotiff_sha256": "990a87bfeafcc842fa1b14360932cc92285dc0a02426774f2c57a1041637e3e5"
+  },
+  {
+   "tile": "BH45K5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:21",
+   "geotiff_sha256": "3261da58c88b901bd9743742a4a0906ad8c7d5ac0a43556b345f91f562de5fd4"
+  },
+  {
+   "tile": "BH45L5B5",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:46",
+   "geotiff_sha256": "7826746547ad97296372796129978328a06de6bf4729a1d0ed64d484d13bb7d5"
+  },
+  {
+   "tile": "BH45L5B6",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:48",
+   "geotiff_sha256": "bd7547b0197451cf2321b9f02315aa4288c5fa1da55e7fc6e39b25c44d3ffe46"
+  },
+  {
+   "tile": "BH45L5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:22",
+   "geotiff_sha256": "bb0347d0836c390421d3791c3c1455c242f68db8d585bc366470e7ff78aa5e0a"
+  },
+  {
+   "tile": "BH45L5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:26",
+   "geotiff_sha256": "1421358247160f02269a46172f569dbf250ad6fe1c058c44c63bc94aef5e7d7f"
+  },
+  {
+   "tile": "BH45L5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:45",
+   "geotiff_sha256": "56bf2cf87b36045e9a9ce40fddcae45f19d93ae958176b7f408e4845b6162b91"
+  },
+  {
+   "tile": "BH45L5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:31",
+   "geotiff_sha256": "e9be892e024bceb5502eec135db5a0df6a3f3724d9b2400bd0bb59bc82184226"
+  },
+  {
+   "tile": "BH45L5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:57",
+   "geotiff_sha256": "5d37ae00e443cb3fe7313f14ebb3c16c0ac42120fb37ca655bdd4a52eb39b37e"
+  },
+  {
+   "tile": "BH45L5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:44:45",
+   "geotiff_sha256": "a0eda4aaeae8062d610d361ad81f778be2406710daf9dbde7f5165c7ae180aab"
+  },
+  {
+   "tile": "BH45M5B5",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 16:31:01",
+   "geotiff_sha256": "80a6344c29a769640c900468ddc4ec0eedf2ef0a5a853a1c8bacecd33c23afa4"
+  },
+  {
+   "tile": "BH45M5B6",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 14:48:17",
+   "geotiff_sha256": "20add92ad95fa0849f2b3d38b7e29d79959232216ed5beb87341cc71206fd522"
+  },
+  {
+   "tile": "BH45M5B7",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-13 17:48:35",
+   "geotiff_sha256": "7293123b4e00eb650fa0b50a77d4b3eb0e66acc229c2afc6efb7f5925fb5c3b9"
+  },
+  {
+   "tile": "BH45M5B8",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:43",
+   "geotiff_sha256": "7d3944dc4e15262cff4fa8e27c9a84ed59229587725c5ba8bb2ef4910cb385fc"
+  },
+  {
+   "tile": "BH45M5B9",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:46:01",
+   "geotiff_sha256": "b0d50028226c4f16f8390c8b848d6d18b9a9f6da7551969ae9f077520862911c"
+  },
+  {
+   "tile": "BH45M5BB",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:47:16",
+   "geotiff_sha256": "b78d1077dce5f4673b8a64335ab2d76ed490d2c9ee9ed50bbaeb3bd27d943f18"
+  },
+  {
+   "tile": "BH45M5BC",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:51",
+   "geotiff_sha256": "28381ec001d1c473406b81d8f688d05b2800a96338392827130f1c3a696d443a"
+  },
+  {
+   "tile": "BH45M5BD",
+   "resolution": "4m",
+   "utm": "10",
+   "delivered": "2026-08-28 17:45:00",
+   "geotiff_sha256": "7bb3c466f8295abca3f6f9f86fb8965ce20afbca9e0d86795f8802f25024cc6d"
+  },
+  {
+   "tile": "BH45N5B5",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:18:52",
+   "geotiff_sha256": "9c4a11591ae73963d1e9147215fbd4dcc20681379a26866eea619944a7428768"
+  },
+  {
+   "tile": "BH45N5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:31",
+   "geotiff_sha256": "caac0daa137c9e9ab5765239231f96956bb87215a521ad7bf55524901f476643"
+  },
+  {
+   "tile": "BH45N5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:43",
+   "geotiff_sha256": "d327afbf2b70bc6d22e53632725d072228cb2da60bbf138555d2930c14373a79"
+  },
+  {
+   "tile": "BH45N5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:58",
+   "geotiff_sha256": "3178e745e5d10868fd53ba67d45318c2d851bd3fd742e65504e4188e2973b748"
+  },
+  {
+   "tile": "BH45N5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:57",
+   "geotiff_sha256": "2140f21c108e715554d30c573729285a48c49edae8ad949c482970635beee974"
+  },
+  {
+   "tile": "BH45N5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:02",
+   "geotiff_sha256": "d672f29a749dc0e0056b599a2a06c2d95850c4954323d61f7745474410987b1a"
+  },
+  {
+   "tile": "BH45N5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:37",
+   "geotiff_sha256": "49a4e755ec3c5b986c61ac41b3ba6e13e02573ddeddec6c56375a5f17b564c2a"
+  },
+  {
+   "tile": "BH45N5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:52",
+   "geotiff_sha256": "9724b63fd7741ede1a1907002cc0f2e3e7660042f989455773c40e6294aace4e"
+  },
+  {
+   "tile": "BH45P5B5",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:14",
+   "geotiff_sha256": "6e5eacd0c76d6bf915eeb1de0ffca6bed989ba0580d81f3932549a0f83564f5f"
+  },
+  {
+   "tile": "BH45P5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:49",
+   "geotiff_sha256": "57d54470356c2b52b5e61d5a51bf1ac71eda1bc8dc73b6798c6eb03530f289f7"
+  },
+  {
+   "tile": "BH45P5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:01",
+   "geotiff_sha256": "b3d4740652cd6ea12c8c4e4c39bb955753277ea29389e74968254d833e714eac"
+  },
+  {
+   "tile": "BH45P5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:14",
+   "geotiff_sha256": "b780a9844d0eec7e193733d4f5bfcf8cead9407623baeb6fc7c6614f42bb1271"
+  },
+  {
+   "tile": "BH45P5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:38",
+   "geotiff_sha256": "0cdef473dc7ed1997a9fb8d533465b4d754b0b9d417db0e3f4e92a5067316785"
+  },
+  {
+   "tile": "BH45P5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:56",
+   "geotiff_sha256": "dd8baab45bc13aba62a43d9b935b6df5ec6bf843f49c9499088a7442a41817a9"
+  },
+  {
+   "tile": "BH45P5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:33:58",
+   "geotiff_sha256": "61fc2edceeb087b002fb5877b240221534a6f1cf72636931182dbdf77c9a9e3e"
+  },
+  {
+   "tile": "BH45P5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:56",
+   "geotiff_sha256": "b11c02d2ae5a7d6e747f3d59e37bfb0a3c2a40038825844f9b15ca5b41043d2b"
+  },
+  {
+   "tile": "BH45Q5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:54",
+   "geotiff_sha256": "2350485483e9b8686c5d4fc87bce137948d11d4f7ef4020cbd6cbcd388f4478a"
+  },
+  {
+   "tile": "BH45Q5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:18:49",
+   "geotiff_sha256": "6a5ac8ac9262773fd7ad7616c34ba5033575e9b1aadad5184cdcafa0b42c6ef6"
+  },
+  {
+   "tile": "BH45Q5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:47",
+   "geotiff_sha256": "3cd224a3e13cc882c5b10f93a09c16971cdc743857a3913dcfe30f7c7fab6efd"
+  },
+  {
+   "tile": "BH45Q5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:50",
+   "geotiff_sha256": "aeec469570e8e3b3219447f2e073446ef01c49925629e0d046b9de1656f96bcb"
+  },
+  {
+   "tile": "BH45Q5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:33:52",
+   "geotiff_sha256": "76641728a3a57ac8ee76d6d7014fc5ff3cd03d4234fd61a1db45a0e64a74d444"
+  },
+  {
+   "tile": "BH45Q5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:48",
+   "geotiff_sha256": "34ea03c57abdfa6b6ce69b9ef2a45f03be2c4b98a9d5a1fb70d2f336697d78a6"
+  },
+  {
+   "tile": "BH45R5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:16",
+   "geotiff_sha256": "3e339ae29ed04e2fb04c5b8f02a6721e66bc8b1c9a0e3287de91ce75324a7d00"
+  },
+  {
+   "tile": "BH45R5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:24",
+   "geotiff_sha256": "46b22dbe0afe9502fa72dabf630f3c8984525ddb10ea3ca958c6b74ef72b77de"
+  },
+  {
+   "tile": "BH45R5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:24",
+   "geotiff_sha256": "80a663a15eae0e337095e4eaa3939991998b4f8383bec73e16bb90ab46408b92"
+  },
+  {
+   "tile": "BH45R5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:01",
+   "geotiff_sha256": "0a99bc5602159e76901c500b46aeb1bf0ee9c4fb8be0c4984883538dde43af37"
+  },
+  {
+   "tile": "BH45R5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:27",
+   "geotiff_sha256": "538f91c576a047b1a37cab078d91f1c067a35b51381fafe5f25777f0aae7b2b4"
+  },
+  {
+   "tile": "BH45R5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:24",
+   "geotiff_sha256": "a88b3a118361d9dc90561b41708d55e89b6a9038557e9a412c6a104ba52b0c66"
+  },
+  {
+   "tile": "BH45R5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:31",
+   "geotiff_sha256": "1d93711d3a0da339b0bbbecf4eef83f9a2536dcf9d1d36f84c3f2281e756b8a5"
+  },
+  {
+   "tile": "BH45S5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:27",
+   "geotiff_sha256": "f7c5468fce4cb2bbe2c6ba177f62504f291a259749246fa04420d9ee14a3f1ad"
+  },
+  {
+   "tile": "BH45S5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:19",
+   "geotiff_sha256": "5f4edd66a19ae277d3a579f2335990292e08c90bce6542787b5185877932a47c"
+  },
+  {
+   "tile": "BH45S5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:53",
+   "geotiff_sha256": "82ef9ddd246aea097682380efd672d49ee8158862d1894d7d7451a41cd6d2944"
+  },
+  {
+   "tile": "BH45S5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:05",
+   "geotiff_sha256": "47553c612ae685155a5ce729f46984e1042838700f942898eca732dcc10d3c03"
+  },
+  {
+   "tile": "BH45S5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:33",
+   "geotiff_sha256": "f195b0a03f8e216605dc09f881ef9a632f269e81b15de4231416b64ce696a1c6"
+  },
+  {
+   "tile": "BH45S5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:44",
+   "geotiff_sha256": "5d8cc81f28de7c99c7df30137066dd398f58453dbc119ac12a67f037f9fae323"
+  },
+  {
+   "tile": "BH45S5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:33:49",
+   "geotiff_sha256": "8e2f858292b6609d5edb6fc0996d483453427c9faa86abbd665279b88e8e13e0"
+  },
+  {
+   "tile": "BH45T5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:18:56",
+   "geotiff_sha256": "e8e24017cbd6bcb8a8e8a90e3bbff58239d7595fb8addf06194ab9acb710c863"
+  },
+  {
+   "tile": "BH45T5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:09",
+   "geotiff_sha256": "901c43b58a66db1f1a148a2961e9884afc4796809ca6b40454d485085b831f2e"
+  },
+  {
+   "tile": "BH45T5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:06",
+   "geotiff_sha256": "242502602537754a5f52aec5b903d7f927774b7676c8b186f3bc88c304bdccf2"
+  },
+  {
+   "tile": "BH45T5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:15",
+   "geotiff_sha256": "a285017d5166ed5cc37c1e41edc33ab1a4d74b50ef78ac93bc52e0fdff3dda28"
+  },
+  {
+   "tile": "BH45T5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:00",
+   "geotiff_sha256": "45481fded1573854e264fd6cff8de78763f51df8e7fb871aba95a94044ed1659"
+  },
+  {
+   "tile": "BH45T5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:33:55",
+   "geotiff_sha256": "4fa80565aeb0181979929e272b2225c09b6a3b6472aa92cea97cea58a6037637"
+  },
+  {
+   "tile": "BH45T5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:40",
+   "geotiff_sha256": "c38c9c69752d4145a05ef3b092ff34b6fe2fb3c0881172750d410cebee07db11"
+  },
+  {
+   "tile": "BH45V5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:52",
+   "geotiff_sha256": "e9b836f5a9997feab9067b94d872ae6ea9cabe8f6131dd17867f92b4b9ce1064"
+  },
+  {
+   "tile": "BH45V5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:18:44",
+   "geotiff_sha256": "5d2d5e29ae1cf405c8909140a914ed0853f7a4a21abd8c0aa07cdd16614a5dec"
+  },
+  {
+   "tile": "BH45V5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:09",
+   "geotiff_sha256": "3b1b396cfb0e03b28b3dc7abd1880dd162bcc6148f9ffbf7cbb52867f2dde3b1"
+  },
+  {
+   "tile": "BH45V5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:12",
+   "geotiff_sha256": "f8d4a2661faf348c9df6153349763c978ee7d45f26816be194f5409709dba1e2"
+  },
+  {
+   "tile": "BH45V5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:08",
+   "geotiff_sha256": "848e0974f0790a03d8ead7860a1682c763aecc6ab4e7633824be77efc6313bdc"
+  },
+  {
+   "tile": "BH45V5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:01",
+   "geotiff_sha256": "0523e40fabfe051bea913cf56f6149acd0657883a9d19afb1589476aaaae70b5"
+  },
+  {
+   "tile": "BH45V5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:35:06",
+   "geotiff_sha256": "793a8b4d432e10463a482d2e03920d9ae0b9df0ad1a755f426de0e249f3d3a3f"
+  },
+  {
+   "tile": "BH45W5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:34",
+   "geotiff_sha256": "2df29af938842be356fa0c4281447ef13a906347846526fbc94afa9bb3ac91e4"
+  },
+  {
+   "tile": "BH45W5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:22",
+   "geotiff_sha256": "d8bd225127a13a66f9569abb1ebe1da2af7394314855535abb1ddfe69f86a754"
+  },
+  {
+   "tile": "BH45W5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:44",
+   "geotiff_sha256": "3df67d385217b454db0d74f9fc0d063c92dada083f0ad383bf2926f9f2454742"
+  },
+  {
+   "tile": "BH45W5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:29",
+   "geotiff_sha256": "4f23f5908255fcd4167a5c769ea50c43c1d6f9ae14f5ae0efdccc2df65face74"
+  },
+  {
+   "tile": "BH45W5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:03",
+   "geotiff_sha256": "38b5a90e1baaf569ffefd74c9ee18ee7880e4ee4e18d343b315353c52599e5d1"
+  },
+  {
+   "tile": "BH45W5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:08",
+   "geotiff_sha256": "2af3eb8dce189ef47fe67f89575ee74be5ee8eedef4ee21965d915e45dade276"
+  },
+  {
+   "tile": "BH45W5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:34:59",
+   "geotiff_sha256": "5e8b5b233e7f4da1912fd9a7da6facec86800af83e3f6662b6aad7219cc8c7e2"
+  },
+  {
+   "tile": "BH45X5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:18:46",
+   "geotiff_sha256": "e8aa770d1074634e35d4c82fd39b8c763e450c5f5b72b6ac7943bb1699a159e6"
+  },
+  {
+   "tile": "BH45X5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-07 16:18:23",
+   "geotiff_sha256": "5922d3b097483003172cc5b8282b3e34b4f487db08f0ffee3a4ce9fd2d560180"
+  },
+  {
+   "tile": "BH45X5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:17",
+   "geotiff_sha256": "68523a3d266ef0965fa12834ec16ad89b98c8506f9683e947221e6e798ce63ec"
+  },
+  {
+   "tile": "BH45X5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:21",
+   "geotiff_sha256": "16566269bfbefe3d6f732f680dd340943eff050389007cc9b5d453068cbe7e5c"
+  },
+  {
+   "tile": "BH45X5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:11",
+   "geotiff_sha256": "afffae75ffc1b336142c524cd62ab0e5f4410f68f7c6db49c4acb02d74787da1"
+  },
+  {
+   "tile": "BH45X5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:32:58",
+   "geotiff_sha256": "7a5e74cdbc61876da1df456ec4c58c1d9a6af75c8e00ae458b5f4772da2e207a"
+  },
+  {
+   "tile": "BH45X5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:33:06",
+   "geotiff_sha256": "33d25f71adba13b6d3d469543237856cdc8115080e57526c3d59201ea2424d8a"
+  },
+  {
+   "tile": "BH45Z5B6",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:07",
+   "geotiff_sha256": "d2fb74ba84721bde625c21468cc5387b037b85d81def56481a6f118e945806ea"
+  },
+  {
+   "tile": "BH45Z5B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-07 16:16:10",
+   "geotiff_sha256": "73347a6cd4a9680bb28693e6635592ff5e1499d1515685f1c44a9f520b14b8f1"
+  },
+  {
+   "tile": "BH45Z5B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:20:41",
+   "geotiff_sha256": "ca994eb1600399b1574b19c6c86d98c96384a930e1c14898b92b0db37164ec39"
+  },
+  {
+   "tile": "BH45Z5B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-16 16:06:40",
+   "geotiff_sha256": "a865288faa92f86973783184fddab729f79ccfe6b44d583be60898bd7d6e3cee"
+  },
+  {
+   "tile": "BH45Z5BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-16 16:06:36",
+   "geotiff_sha256": "44da357a7de93afda5264d13540afb6d12d8ce134a25f9182fb91794e491df35"
+  },
+  {
+   "tile": "BH45Z5BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-16 16:06:20",
+   "geotiff_sha256": "4d92b940117994b3b45bb6de85e10ceac7f308c0de6867d89518318276ced8a9"
+  },
+  {
+   "tile": "BH45Z5BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-11-19 21:18:02",
+   "geotiff_sha256": "72d7e825863f69642d2d1af7e3abeaeea4ab2f70a9ed627639963ebdfe603763"
+  },
+  {
+   "tile": "BH4625B7",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:19:39",
+   "geotiff_sha256": "68dc436d78936405e2d80189cb9b51ec11a3f13738eadf0e952d1ad8f95e5b3d"
+  },
+  {
+   "tile": "BH4625B8",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 18:21:55",
+   "geotiff_sha256": "845dac608e7ed337e5bf556654e8ff636460bfedb53c61175f23770f36266c92"
+  },
+  {
+   "tile": "BH4625B9",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-16 16:06:44",
+   "geotiff_sha256": "afdcf757efb0ad5003918278d8d814f38f9e2464046238f9d207a3d500e73851"
+  },
+  {
+   "tile": "BH4625BB",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-16 16:06:25",
+   "geotiff_sha256": "aa25d19294ea5ec7e06d5ca69b5e66730fadfc509a2ce2b5b95b101e875c2706"
+  },
+  {
+   "tile": "BH4625BC",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-10-16 16:06:34",
+   "geotiff_sha256": "dcd25c202f664435b4e54b8e4b960ab43b868060a4ed5473e4dc7f052f42c2ee"
+  },
+  {
+   "tile": "BH4625BD",
+   "resolution": "4m",
+   "utm": "11",
+   "delivered": "2026-09-10 22:33:04",
+   "geotiff_sha256": "c7f2d2eeae9e91d4064c800aefa62e9daa7b195e799e23df1b949c8c5a8b1682"
+  }
+ ]
+}
